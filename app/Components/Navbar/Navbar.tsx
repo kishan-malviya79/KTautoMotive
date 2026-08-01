@@ -17,13 +17,12 @@ function Navbar() {
           height={10}
         />
       </div>
+      <div className='hidden sm:flex items-center gap-8 text-sm uppercase tracking-widest'>
+        <Link href='/' className='hover:text-white/70 transition-colors'>Home</Link>
+        <Link href='/#brands' className='hover:text-white/70 transition-colors'>Brands</Link>
+        <Link href='/compare' className='hover:text-white/70 transition-colors'>Compare</Link>
+      </div>
       <SocialLogoLight />
-      {/* <div className='flex gap-6'> 
-            <Link href='#'>Air</Link>
-            <Link href='#'>Gravity</Link>
-            <Link href='#'>Experience</Link>
-            <Link href='#'>Contact</Link>
-        </div> */}
     </nav>
   )
 }
