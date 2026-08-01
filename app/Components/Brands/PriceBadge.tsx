@@ -19,7 +19,7 @@ export function PriceBadge({ priceRange, accent }: PriceBadgeProps) {
       className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 sm:flex-row sm:items-center sm:justify-between"
     >
       <div>
-        <p className="text-xs uppercase tracking-widest text-white/40">Ex-showroom Price</p>
+        <p className="text-xs uppercase tracking-widest text-white/40">Showroom Price</p>
         <p className="mt-1 font-serif text-3xl" style={{ color: accent }}>
           {priceRange}
         </p>

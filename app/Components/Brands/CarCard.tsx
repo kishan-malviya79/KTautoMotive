@@ -1,13 +1,12 @@
 "use client"
 
-import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Fuel, Users } from 'lucide-react'
 import { Brand, CarModel } from '@/app/Constant/brands'
 import { TiltCard } from '@/app/Components/ui/TiltCard'
-import { getBodyTypeImage } from '@/app/Constant/bodyImages'
+import { CarSilhouette, getSilhouetteVariant } from '@/app/Components/ui/CarSilhouette'
 import { CompareToggle } from '@/app/Components/Compare/CompareToggle'
 
 interface CarCardProps {
@@ -26,17 +25,11 @@ export function CarCard({ brand, model, index }: CarCardProps) {
     >
       <TiltCard glowColor={brand.accent} className="h-full">
         <div className="flex h-full flex-col overflow-hidden rounded-2xl">
-          <Link href={`/brands/${brand.slug}/${model.slug}`} className="relative block h-44 w-full overflow-hidden">
-            <Image
-              src={getBodyTypeImage(model.specs.bodyType)}
-              alt={`${brand.name} ${model.name} — ${model.specs.bodyType}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-110"
-            />
-            <div
-              className="absolute inset-0"
-              style={{ background: `linear-gradient(180deg, ${brand.accent}22 0%, rgba(0,0,0,0.75) 100%)` }}
+          <Link href={`/brands/${brand.slug}/${model.slug}`} className="relative block h-44 w-full overflow-hidden bg-white">
+            <CarSilhouette
+              color={brand.accent}
+              variant={getSilhouetteVariant(model.specs.bodyType)}
+              className="h-full w-full p-6 transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute right-3 top-3" onClick={(e) => e.stopPropagation()}>
               <CompareToggle brand={brand.slug} model={model.slug} />
@@ -63,9 +56,12 @@ export function CarCard({ brand, model, index }: CarCardProps) {
               href={`/brands/${brand.slug}/${model.slug}`}
               className="mt-5 flex items-center justify-between border-t border-white/10 pt-4"
             >
-              <span className="font-medium text-white" style={{ color: brand.accent }}>
-                {model.priceRange}
-              </span>
+              <div>
+                <p className="text-[10px] uppercase tracking-widest text-white/40">Showroom Price</p>
+                <span className="font-medium" style={{ color: brand.accent }}>
+                  {model.priceRange}
+                </span>
+              </div>
               <span className="flex items-center gap-1 text-xs text-white/60 transition-colors group-hover:text-white">
                 View Specs <ArrowUpRight className="h-3.5 w-3.5" />
               </span>

@@ -1,13 +1,12 @@
 "use client"
 
-import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 import { X } from 'lucide-react'
 import Navbar from '@/app/Components/Navbar/Navbar'
 import { useCompare } from '@/app/Components/Compare/CompareContext'
 import { getModelBySlug, PRICE_DISCLAIMER } from '@/app/Constant/brands'
-import { getBodyTypeImage } from '@/app/Constant/bodyImages'
+import { CarSilhouette, getSilhouetteVariant } from '@/app/Components/ui/CarSilhouette'
 
 const SPEC_ROWS: { label: string; key: 'engine' | 'power' | 'transmission' | 'fuelType' | 'mileage' | 'seating' | 'bodyType' }[] = [
   { label: 'Body Type', key: 'bodyType' },
@@ -73,20 +72,18 @@ export default function ComparePage() {
                         >
                           <X className="h-4 w-4" />
                         </button>
-                        <div className="relative h-32 w-full">
-                          <Image
-                            src={getBodyTypeImage(model.specs.bodyType)}
-                            alt={`${brand.name} ${model.name}`}
-                            fill
-                            sizes="220px"
-                            className="object-cover"
+                        <div className="relative flex h-32 w-full items-center justify-center bg-white p-4">
+                          <CarSilhouette
+                            color={brand.accent}
+                            variant={getSilhouetteVariant(model.specs.bodyType)}
+                            className="h-full w-full"
                           />
-                          <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${brand.accent}22, rgba(0,0,0,0.8))` }} />
                         </div>
                         <div className="bg-white/5 p-3 text-left">
                           <p className="text-[10px] uppercase tracking-widest text-white/40">{brand.name}</p>
                           <p className="font-serif text-lg text-white">{model.name}</p>
-                          <p className="mt-1 text-sm font-medium" style={{ color: brand.accent }}>{model.priceRange}</p>
+                          <p className="mt-1 text-[10px] uppercase tracking-widest text-white/40">Showroom Price</p>
+                          <p className="text-sm font-medium" style={{ color: brand.accent }}>{model.priceRange}</p>
                         </div>
                       </div>
                     </th>

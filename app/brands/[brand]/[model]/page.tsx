@@ -1,15 +1,14 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import Navbar from '@/app/Components/Navbar/Navbar'
 import { TiltCard } from '@/app/Components/ui/TiltCard'
+import { CarSilhouette, getSilhouetteVariant } from '@/app/Components/ui/CarSilhouette'
 import { SpecTable } from '@/app/Components/Brands/SpecTable'
 import { FeatureGrid } from '@/app/Components/Brands/FeatureGrid'
 import { PriceBadge } from '@/app/Components/Brands/PriceBadge'
 import { CompareToggle } from '@/app/Components/Compare/CompareToggle'
 import { brands, getModelBySlug, PRICE_DISCLAIMER } from '@/app/Constant/brands'
-import { getBodyTypeImage } from '@/app/Constant/bodyImages'
 
 export function generateStaticParams() {
   return brands.flatMap((brand) => brand.models.map((model) => ({ brand: brand.slug, model: model.slug })))
@@ -50,18 +49,11 @@ export default function CarModelPage({ params }: { params: { brand: string; mode
 
         <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
           <TiltCard glowColor={brand.accent} className="h-[320px] sm:h-[380px]">
-            <div className="relative h-full w-full overflow-hidden rounded-2xl">
-              <Image
-                src={getBodyTypeImage(model.specs.bodyType)}
-                alt={`${brand.name} ${model.name} — ${model.specs.bodyType}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div
-                className="absolute inset-0"
-                style={{ background: `linear-gradient(135deg, ${brand.accent}33 0%, rgba(0,0,0,0.55) 100%)` }}
+            <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-white p-10">
+              <CarSilhouette
+                color={brand.accent}
+                variant={getSilhouetteVariant(model.specs.bodyType)}
+                className="h-full w-full drop-shadow-xl"
               />
             </div>
           </TiltCard>
